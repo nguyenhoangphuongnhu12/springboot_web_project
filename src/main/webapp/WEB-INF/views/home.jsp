@@ -39,6 +39,19 @@
             <c:when test="${not empty sessionScope.account}">
                 <h2 class="text-primary fw-bold">Chào mừng bạn quay trở lại!</h2>
                 <p class="text-muted mt-2">Bạn đang đăng nhập với tài khoản <strong>${sessionScope.account.username}</strong> (${sessionScope.account.email}).</p>
+
+                <!-- Hiện menu quản trị nếu là tài khoản Admin -->
+                <c:if test="${sessionScope.account.roleId == 1}">
+                    <div class="mt-4 pt-3 border-top">
+                        <h6 class="text-uppercase text-muted fw-bold mb-3">Bảng điều khiển Quản trị viên</h6>
+                        <a href="${pageContext.request.contextPath}/admin/categories/searchpaginated" class="btn btn-primary px-4 me-2">
+                            Quản lý Category
+                        </a>
+                        <a href="${pageContext.request.contextPath}/admin/users/searchpaginated" class="btn btn-dark px-4">
+                            Quản lý User
+                        </a>
+                    </div>
+                </c:if>
             </c:when>
             <c:otherwise>
                 <h2 class="text-secondary fw-bold">Bạn chưa đăng nhập</h2>
